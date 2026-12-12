@@ -1,22 +1,19 @@
-# Project State — Telegram Scam Detection (IQB20104)
+# PROJECT_STATE.md — IQB20104 Group 4
 
 ## Current Phase
-- **Phase:** Initialization & Scaffolding
-- **Status:** In Progress
+- **Sprint:** Sprint 1 (Data & Papers — Now to Dec 16)
+- **Status:** Dataset built and validated (`Dataset/dataset.csv` = 260 balanced rows)
 
 ## Completed
-- [x] Initialized Git repository on `main` and linked remote `origin` (`https://github.com/zaquanza/iqb20104-telegram-scam-detection.git`).
-- [x] Scaffolded project directory structure (`Source_Code/`, `Dataset/`, `Supporting_Materials/`, `.agents/rules/`, `.agents/skills/humanizer/`).
-- [x] Added `.gitignore`, `AGENTS.md`, `PROJECT_STATE.md`, and `.agents/rules/coding.md`.
+1. Initialized repo, rules (`.agents/rules/coding.md`), and local Ollama models (`llama3`, `qwen2.5`).
+2. Downloaded UCI SMS Spam Collection and curated `Dataset/raw/telegram_native_curated.json`.
+3. Built and validated `Dataset/dataset.csv` via `Source_Code/build_dataset.py` (`seed=42`): 260 rows (`180 SMS-Adapted` + `80 Telegram-Native`, exact 50/50 split, zero PII, zero duplicates).
+4. Documented provenance and ethics in `Dataset/README.md`.
 
-## Next Milestones
-- [ ] Set up Python 3.12 virtual environment (`.venv/`) and dependencies (`PySide6`, `ollama` / `requests`, `pydantic`).
-- [ ] Add/prepare Telegram scam dataset in `Dataset/`.
-- [ ] Implement Ollama (`llama3` / `qwen2.5`) scam detection pipeline with strict JSON schema validation.
-- [ ] Build PySide6 desktop GUI in `Source_Code/`.
-- [ ] Run real evaluation experiments and record verified metrics.
+## Next Action
+1. Write summaries for Core Papers 1 & 2 (Topcuoglu et al., 2026; SCRIPTMIND — Kim et al., 2026) in `Supporting_Materials/` (Zaq) while Maududy covers Core Paper 3 + Workflow Diagram.
 
-## Notes & Decisions
-- GUI framework locked to **PySide6**.
-- Local LLM inference via **Ollama** (`llama3` / `qwen2.5`).
-- All reported metrics must come from actual recorded runs (never fabricated).
+## Remaining Sprint 1 Checklist
+1. Summarize Core Papers 1 & 2 in `Supporting_Materials/`.
+2. Coordinate Core Paper 3 + 2 supporting papers + Workflow Diagram with Maududy.
+3. Commit Sprint 1 dataset and script to `main` (and push once Git SSL backend is switched to `openssl`).
